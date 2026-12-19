@@ -136,9 +136,23 @@ dependencies = [
 # would pick up the next such sibling and start refusing its own examples. The
 # bounds cannot protect what is already on PyPI without one, which is why they go
 # in now rather than at the first breakage.
-    "ofplang-validate>=0.4.1,<0.5",
-    "ofplang-schedule>=0.20,<0.21",
-    "ofplang-run>=0.20.1,<0.21",
+#
+# They cap the application, not the library. `ofplang-schedule` and `ofplang-run`
+# carry no bound on validate: in a library one propagates into everyone's
+# resolution graph and stops them at a revision this package has no say in. Here
+# it stops only an install of this package, which is the install whose examples
+# it protects. Widening it is this package's statement that it has been tried
+# against the new revision.
+#
+# `<0.6` admits specification revision 0.6 (compartments, experimental). The
+# floor stays where it was: 0.6 adds a feature and reserves two names, and
+# nothing here needs either, so requiring it would exclude a working combination
+# for nothing. The sibling floors do move -- schedule 0.20.2 and run 0.20.2 are
+# the releases that dropped their own validate bound, and without them a resolver
+# can still land on a sibling that holds validate below 0.5.
+    "ofplang-validate>=0.4.1,<0.6",
+    "ofplang-schedule>=0.20.2,<0.21",
+    "ofplang-run>=0.20.2,<0.21",
 ]
 
 [project.urls]

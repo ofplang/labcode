@@ -689,9 +689,9 @@ requires-dist = [
     { name = "asyncua", marker = "extra == 'test'", specifier = ">=2.0" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.11" },
     { name = "ofplang-export", marker = "extra == 'export'", specifier = ">=0.1.10,<0.2" },
-    { name = "ofplang-run", specifier = ">=0.20.1,<0.21" },
-    { name = "ofplang-schedule", specifier = ">=0.20,<0.21" },
-    { name = "ofplang-validate", specifier = ">=0.4.1,<0.5" },
+    { name = "ofplang-run", specifier = ">=0.20.2,<0.21" },
+    { name = "ofplang-schedule", specifier = ">=0.20.2,<0.21" },
+    { name = "ofplang-validate", specifier = ">=0.4.1,<0.6" },
     { name = "opentelemetry-api", marker = "extra == 'otel'", specifier = ">=1.20" },
     { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'otel'", specifier = ">=1.20" },
     { name = "opentelemetry-instrumentation-grpc", marker = "extra == 'otel'", specifier = ">=0.41b0" },
@@ -1206,42 +1206,42 @@ wheels = [
 
 [[package]]
 name = "ofplang-run"
-version = "0.20.1"
+version = "0.20.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ofplang-schedule" },
     { name = "ofplang-validate" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9c/67/03c493f436d6b042f7bcc66cfee29657bd61320460c72131a6c537905a48/ofplang_run-0.20.1.tar.gz", hash = "sha256:fb73ea365388a9e5a77ddf79a384aeb89e103921aa93b8eaccd2173a67b6e1c1", size = 349270, upload-time = "2026-10-15T02:32:57.53Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b6/2b/a508ebafb77cd4ba635d9ecf846c1446cf57375bcad023d12aba7a835e7a/ofplang_run-0.20.2.tar.gz", hash = "sha256:75feb3a513fdb4e0c154ec8c9dd4a30960f6e52b8a8551fbcb947a7a04555fb6", size = 349805, upload-time = "2026-12-19T18:30:33.519Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b7/da/75c87a8fc254a99b77a1e9138d3d6cd3b82ad67c21a2f9476ae4f9c50a69/ofplang_run-0.20.1-py3-none-any.whl", hash = "sha256:77baff7ac1dce0570426cda5dd0a031a2b785f1f92c2fddffe245ccffd08e3be", size = 174613, upload-time = "2026-10-15T02:32:56.17Z" },
+    { url = "https://files.pythonhosted.org/packages/be/88/2046f6e5418a8dfb023bb0df2f1b295404e5a8e123b2553f282665fe479c/ofplang_run-0.20.2-py3-none-any.whl", hash = "sha256:a64263810bd08e8f270bc871ffd1b2d3f8ebdb146f9e3f4be3462aabece21223", size = 174647, upload-time = "2026-12-19T18:30:32.255Z" },
 ]
 
 [[package]]
 name = "ofplang-schedule"
-version = "0.20.0"
+version = "0.20.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ofplang-validate" },
     { name = "ortools" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f6/8d/81e5505fdea64c8d179dac7c44fb444f30f5332d3db3e2fb3cc8f8a311b2/ofplang_schedule-0.20.0.tar.gz", hash = "sha256:586ddc07a252d0f62a89ad749bbd9ee449e5dc186752fc1689cc03723925fc3e", size = 735040, upload-time = "2026-10-14T13:59:21.963Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ce/46/efaf946d12a4c5db2280da2b66bbd50e70078a9e4a34d6147155568614b3/ofplang_schedule-0.20.2.tar.gz", hash = "sha256:c0b0847f6db17b8047ff5ce93ca6f511140bff10fa17bc172bce0736f49f96f1", size = 738317, upload-time = "2026-12-19T18:23:39.141Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3a/23/c0c0f37851e6c90f008b9c7d4c11454a4b2c8f16c01f4e5adde6b3f55285/ofplang_schedule-0.20.0-py3-none-any.whl", hash = "sha256:9fa3095235c1ae230c312c9476a8a8377f4401b4360897ce7cd36e5c9c2cafa9", size = 339470, upload-time = "2026-10-14T13:59:20.041Z" },
+    { url = "https://files.pythonhosted.org/packages/bc/72/1caa40c231c9d3b7e8474beb97e3a954628c5ec40ac56cc6e0314a519630/ofplang_schedule-0.20.2-py3-none-any.whl", hash = "sha256:a2790b726b5b2e0e82be5dde0cda8808691775b801306bf9dd7490411de08bf6", size = 340639, upload-time = "2026-12-19T18:23:37.682Z" },
 ]
 
 [[package]]
 name = "ofplang-validate"
-version = "0.4.1"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/27/53/dbeff90d167183ac0c83c5a1c8ed3a97f2b12bb6b965a10c89c78df8ed94/ofplang_validate-0.4.1.tar.gz", hash = "sha256:09b17d1deb0cbad24fc2b438a59a06279f2d168ca9349d20b725ce109d71bf10", size = 210393, upload-time = "2026-10-07T13:40:51.326Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2d/39/a1205037542c8adeb7b3c3d99bac19b5e25aaa9d423c80ddf8dcf9e6293f/ofplang_validate-0.5.0.tar.gz", hash = "sha256:9d756eeb4aae6b9ee1b32a065af95ad5f6f0cd312d90f44b8a6ff3c38e1d7838", size = 220806, upload-time = "2026-12-19T18:16:39.746Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c5/24/18cd4d2ea0beeeffea7314bd34ecc468de3ea4e9e05617b1ff2a5c518078/ofplang_validate-0.4.1-py3-none-any.whl", hash = "sha256:1e8db9301cc4adc0135c0060e29c3e1f7855c238812096a3ebe7321e555b8100", size = 125219, upload-time = "2026-10-07T13:40:50.073Z" },
+    { url = "https://files.pythonhosted.org/packages/59/e1/69f2d3db733d02d133659ac948ecd1b7cde175dc6349d485f06a4dd75981/ofplang_validate-0.5.0-py3-none-any.whl", hash = "sha256:34a050772e9cd76fb6ec536f9857536aeca011bfc5468e44369ba75c2ee749dd", size = 132182, upload-time = "2026-12-19T18:16:38.602Z" },
 ]
 
 [[package]]
