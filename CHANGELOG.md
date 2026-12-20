@@ -6,6 +6,34 @@ specification the section numbers refer to is [`docs/SPECIFICATIONS.md`](docs/SP
 Releases before 0.9.0 are described in the messages of their `Release vX.Y.Z` commits
 (`git log --grep '^Release v'`).
 
+## 0.10.12 — 2026-12-20
+
+No code changes.
+
+### Changed
+
+- **Admits ofplang-schedule 0.21.** Its reader no longer holds v0's rules of its own:
+  it asks ofplang-validate for them and keeps the findings it answers with. So it
+  refuses four shapes 0.20 read past without a word -- a repeated node id, a node kind
+  v0 has not, two nodes waiting on each other, an Object input with two sources -- and
+  three of its codes take validate's names (`recursive_process_dependency`, and
+  `no_entry_process` split from `unknown_entry_process`). A workflow `lc validate`
+  accepts is unaffected: the scheduler can no longer refuse what the front door
+  accepts, which is the point of the change.
+- **Requires ofplang-run 0.20.3.** The published 0.20.2 capped schedule below 0.21, so
+  a resolver landing on it would have taken schedule 0.20.x whatever the bound here
+  said. 0.20.3 is the release that dropped that cap.
+
+## 0.10.11 — 2026-12-20
+
+No code changes. (Recorded late: the release went out without this entry.)
+
+### Changed
+
+- **Admits specification revision 0.6** (compartments, experimental) by widening the
+  ofplang-validate bound to `<0.6`, and requires the sibling releases that dropped
+  their own bound on validate.
+
 ## 0.10.10 — 2026-10-16
 
 No code changes.

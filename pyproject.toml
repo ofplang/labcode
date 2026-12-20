@@ -160,7 +160,11 @@ dependencies = [
 # and that trial is what widening the bound says. The floor stays at 0.20.2, since
 # nothing here needs 0.21.
     "ofplang-schedule>=0.20.2,<0.22",
-    "ofplang-run>=0.20.2,<0.21",
+# The `ofplang-run` floor moves to 0.20.3 for the reason the sentence above gives: a
+# resolver that lands on run 0.20.2 gets a sibling still capping schedule below 0.21,
+# and the widened bound here would quietly resolve to 0.20.x after all. 0.20.3 is the
+# release that dropped that cap.
+    "ofplang-run>=0.20.3,<0.21",
 ]
 
 [project.urls]

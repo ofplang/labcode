@@ -689,7 +689,7 @@ requires-dist = [
     { name = "asyncua", marker = "extra == 'test'", specifier = ">=2.0" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.11" },
     { name = "ofplang-export", marker = "extra == 'export'", specifier = ">=0.1.10,<0.2" },
-    { name = "ofplang-run", specifier = ">=0.20.2,<0.21" },
+    { name = "ofplang-run", specifier = ">=0.20.3,<0.21" },
     { name = "ofplang-schedule", specifier = ">=0.20.2,<0.22" },
     { name = "ofplang-validate", specifier = ">=0.4.1,<0.6" },
     { name = "opentelemetry-api", marker = "extra == 'otel'", specifier = ">=1.20" },
