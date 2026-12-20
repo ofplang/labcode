@@ -1220,16 +1220,16 @@ wheels = [
 
 [[package]]
 name = "ofplang-schedule"
-version = "0.21.0"
+version = "0.21.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ofplang-validate" },
     { name = "ortools" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3d/9a/4233dc882c30494b602ba316b355b2fc539c2c8452ad413ff34fc3242b64/ofplang_schedule-0.21.0.tar.gz", hash = "sha256:748e008aded9f981e54cbf3b743821a46d50cb1b349f732d873f33d2e3b48884", size = 742005, upload-time = "2026-12-20T06:13:20.894Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f3/ee/a3c61b92bec1854d6ced112297f061f4caed3b9537a7b117f2f220ab11f8/ofplang_schedule-0.21.1.tar.gz", hash = "sha256:00abb7f2e0e461de0df7eb10dff0f877f0323515b6e6dc90899e67da95829143", size = 745679, upload-time = "2026-12-20T12:10:01.819Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f0/7d/41f23392ea1b586c63f245e8ba29d078e32f97a13678ef7c89cdb806731d/ofplang_schedule-0.21.0-py3-none-any.whl", hash = "sha256:1b230d004b2d7862cf121a378612d0cb9df4e34f759bf749264e1bbdbee0799b", size = 337081, upload-time = "2026-12-20T06:13:19.122Z" },
+    { url = "https://files.pythonhosted.org/packages/e1/e6/7891cb98388e081207c7205eaabfdc220e4264e572551acd7acac4c62f7d/ofplang_schedule-0.21.1-py3-none-any.whl", hash = "sha256:dd65d0f6ae98e6d380b2c0ba9c499fba47e4c54d7be5496a33d6cba24cff1733", size = 337463, upload-time = "2026-12-20T12:10:00.265Z" },
 ]
 
 [[package]]
