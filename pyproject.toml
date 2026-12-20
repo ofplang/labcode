@@ -151,7 +151,15 @@ dependencies = [
 # the releases that dropped their own validate bound, and without them a resolver
 # can still land on a sibling that holds validate below 0.5.
     "ofplang-validate>=0.4.1,<0.6",
-    "ofplang-schedule>=0.20.2,<0.21",
+#
+# `ofplang-schedule<0.22` admits 0.21.0, whose reader stopped holding v0's rules and
+# asks `ofplang-validate` for them instead (schedule design.md D72). It refuses a few
+# documents 0.20 read past -- a repeated node id, an unknown node kind, a dependency
+# cycle, an Object input with two sources -- which is the kind of change this bound is
+# for. It was tried: this package's suite passes against 0.21.0, its examples included,
+# and that trial is what widening the bound says. The floor stays at 0.20.2, since
+# nothing here needs 0.21.
+    "ofplang-schedule>=0.20.2,<0.22",
     "ofplang-run>=0.20.2,<0.21",
 ]
 
