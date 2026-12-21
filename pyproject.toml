@@ -144,13 +144,22 @@ dependencies = [
 # it protects. Widening it is this package's statement that it has been tried
 # against the new revision.
 #
-# `<0.6` admits specification revision 0.6 (compartments, experimental). The
-# floor stays where it was: 0.6 adds a feature and reserves two names, and
-# nothing here needs either, so requiring it would exclude a working combination
-# for nothing. The sibling floors do move -- schedule 0.20.2 and run 0.20.2 are
-# the releases that dropped their own validate bound, and without them a resolver
-# can still land on a sibling that holds validate below 0.5.
-    "ofplang-validate>=0.4.1,<0.6",
+# `<0.7` admits ofplang-validate 0.6, which carries no specification revision:
+# the revision stays 0.6, no validation rule is added, and no document that
+# validated before validates differently. What 0.6 adds is a second console
+# script, `ofp-provenance`, which derives the compartment relation of
+# specification 29.8 and follows one Object along the chain of 12.4. Nothing in
+# it can make this package's examples start being refused -- but the bound sits
+# at the minor, because that is where a revision would land, and widening it is
+# still this package's statement that it has been tried. It has: this suite
+# passes against 0.6.0, its examples included.
+#
+# The floor stays where it was: nothing here calls the new script, so requiring
+# it would exclude a working combination for nothing. The sibling floors stay
+# too -- schedule 0.20.2 and run 0.20.2 are the releases that dropped their own
+# validate bound, and without them a resolver can still land on a sibling that
+# holds validate below 0.5.
+    "ofplang-validate>=0.4.1,<0.7",
 #
 # `ofplang-schedule<0.22` admits 0.21.0, whose reader stopped holding v0's rules and
 # asks `ofplang-validate` for them instead (schedule design.md D72). It refuses a few

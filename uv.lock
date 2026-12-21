@@ -691,7 +691,7 @@ requires-dist = [
     { name = "ofplang-export", marker = "extra == 'export'", specifier = ">=0.1.10,<0.2" },
     { name = "ofplang-run", specifier = ">=0.20.3,<0.21" },
     { name = "ofplang-schedule", specifier = ">=0.20.2,<0.22" },
-    { name = "ofplang-validate", specifier = ">=0.4.1,<0.6" },
+    { name = "ofplang-validate", specifier = ">=0.4.1,<0.7" },
     { name = "opentelemetry-api", marker = "extra == 'otel'", specifier = ">=1.20" },
     { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'otel'", specifier = ">=1.20" },
     { name = "opentelemetry-instrumentation-grpc", marker = "extra == 'otel'", specifier = ">=0.41b0" },
@@ -1234,14 +1234,14 @@ wheels = [
 
 [[package]]
 name = "ofplang-validate"
-version = "0.5.0"
+version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2d/39/a1205037542c8adeb7b3c3d99bac19b5e25aaa9d423c80ddf8dcf9e6293f/ofplang_validate-0.5.0.tar.gz", hash = "sha256:9d756eeb4aae6b9ee1b32a065af95ad5f6f0cd312d90f44b8a6ff3c38e1d7838", size = 220806, upload-time = "2026-12-19T18:16:39.746Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/44/1a/ceaa3c017ced8791f1b6804a45568d2789e34d688d84a33c02e034c66973/ofplang_validate-0.6.0.tar.gz", hash = "sha256:5a1b4021b7c016f0938882c5435b959ecce5594113714eb20cb96d0057894de9", size = 254849, upload-time = "2026-12-21T03:40:27.016Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/59/e1/69f2d3db733d02d133659ac948ecd1b7cde175dc6349d485f06a4dd75981/ofplang_validate-0.5.0-py3-none-any.whl", hash = "sha256:34a050772e9cd76fb6ec536f9857536aeca011bfc5468e44369ba75c2ee749dd", size = 132182, upload-time = "2026-12-19T18:16:38.602Z" },
+    { url = "https://files.pythonhosted.org/packages/71/3c/70d0ae50278c97485040480f08e5d28535b8fbe6f9393e6a7e326526b486/ofplang_validate-0.6.0-py3-none-any.whl", hash = "sha256:0ab19ce6c8695730e849d5f3971dea7ff10828ceb49a1b00b28babf7bccd0da3", size = 155352, upload-time = "2026-12-21T03:40:25.43Z" },
 ]
 
 [[package]]
