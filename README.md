@@ -3,9 +3,21 @@
 [![CI](https://github.com/ofplang/labcode/actions/workflows/ci.yml/badge.svg)](https://github.com/ofplang/labcode/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/labcode.svg)](https://pypi.org/project/labcode/)
 
-The **`lc`** command-line interface for the **labcode** dialect of the
-**Object-flow Programming Language**. Installing this one package pulls in the
-ofplang toolchain and exposes it under a single command:
+**LabCode** is software that checks, plans and runs experimental protocols written in the
+**Object-flow Programming Language** (v0). Three names are worth keeping apart:
+
+- **Object-flow Programming (OFP)** is a programming paradigm. Writing a protocol is
+  programming that manipulates physical things: the program says which object goes through
+  which operation and what it becomes, not which machine does it or when. It is not a
+  script that drives a robot; how a machine carries out one operation is written
+  separately, in the execution environment.
+- The **Object-flow Programming Language** is the language that makes the paradigm
+  concrete, defined in [ofplang/spec](https://github.com/ofplang/spec).
+- **LabCode** is an implementation of that language: the validator `ofp-validate`, the
+  scheduler `ofp-schedule`, the runner `ofp-run`, and this package, `labcode`, which
+  brings them together under one command, **`lc`**, and connects them to real instruments.
+
+Installing this one package pulls in the other three and exposes them under `lc`:
 
 ```sh
 lc validate ...   # check a workflow is well-formed portable v0
@@ -14,13 +26,18 @@ lc run ...        # execute a workflow on the labcode backend
 lc export ...     # write documents out for people to read (optional: labcode[export])
 ```
 
-labcode is where a site-specific dialect and a custom runner (real lab hardware)
-are developed on top of the ofplang toolchain. `lc validate` and `lc schedule`
-forward to the ofplang siblings unchanged; **`lc run` is the labcode dialect's own
-runner**: it drives the workflow on the labcode backend, running each device
-operation's script — supplied in the environment as an `x-labcode.script` extension
-on a process mode — out-of-process on a wall clock, so a long-running real operation
-never blocks the replan loop. See [`docs/SPECIFICATIONS.md`](https://github.com/ofplang/labcode/blob/main/docs/SPECIFICATIONS.md) for the
+`lc validate`, `lc schedule` and `lc export` forward unchanged to `ofp-validate`,
+`ofp-schedule` and `ofp-export`. **`lc run` is this package's own**: it uses the
+rolling-horizon loop of `ofplang-run`, but drives the workflow on the labcode backend,
+running each device operation's script — supplied in the environment as an
+`x-labcode.script` extension on a process mode — out-of-process on a wall clock, so a
+long-running real operation never blocks the replan loop.
+
+The workflow itself stays portable v0. What is particular to a site goes in the
+execution environment, as the **`x-labcode`** extension: the script that carries out an
+operation, how to reach each machine and how often to check it, and how long an operation
+may run. Where the documentation says *the labcode dialect*, it means this extension and
+the object identities `lc run` adds (§4), not a different language. See [`docs/SPECIFICATIONS.md`](https://github.com/ofplang/labcode/blob/main/docs/SPECIFICATIONS.md) for the
 `x-labcode` extension.
 
 ```yaml
@@ -46,12 +63,12 @@ pip install labcode
 Requires Python 3.10+. `lc validate` and `lc schedule` are dispatched to the ofplang
 sibling packages unchanged; `lc run` is this package's own runner, built on them:
 
-- [`ofplang-validate`](https://github.com/ofplang/validate) — the validator
-- [`ofplang-schedule`](https://github.com/ofplang/schedule) — the scheduler
-- [`ofplang-run`](https://github.com/ofplang/run) — the runner / simulator
+- [`ofplang-validate`](https://github.com/ofplang/validate) — the validator, `ofp-validate`
+- [`ofplang-schedule`](https://github.com/ofplang/schedule) — the scheduler, `ofp-schedule`
+- [`ofplang-run`](https://github.com/ofplang/run) — the runner / simulator, `ofp-run`
 
 The language is defined in the [ofplang/spec](https://github.com/ofplang/spec)
-repository, and what labcode adds to it in [`docs/SPECIFICATIONS.md`](https://github.com/ofplang/labcode/blob/main/docs/SPECIFICATIONS.md).
+repository, and the `x-labcode` extension in [`docs/SPECIFICATIONS.md`](https://github.com/ofplang/labcode/blob/main/docs/SPECIFICATIONS.md).
 
 Talking to instruments, recording a run and exporting documents are optional, each an extra
 installed into the interpreter that runs `lc` (labcode runs every script with that same

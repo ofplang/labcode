@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "labcode"
-description = "labcode -- a dialect wrapper over the Object-Flow Programming Language toolchain"
+description = "LabCode -- an implementation of the Object-flow Programming Language: check, plan and run lab protocols"
 requires-python = ">=3.10"
 dynamic = ["version"]
 readme = "README.md"
@@ -250,8 +250,8 @@ otel = [
 ]
 
 [project.scripts]
-# The labcode command. Subcommands (`lc validate|schedule|run`) forward to the
-# ofplang sibling packages' own CLIs.
+# The labcode command. `lc validate|schedule|export` forward to the ofplang sibling
+# packages' own CLIs; `lc run` is this package's own (`labcode.run_cli`).
 lc = "labcode.cli:main"
 
 # Version is derived from git tags (e.g. `v0.0.1`) by setuptools-scm. Until the
