@@ -1,1 +1,1 @@
-"""labcode -- the ``lc`` CLI, a dialect wrapper over the ofplang toolchain."""
+"""labcode -- the ``lc`` CLI of LabCode, and the runner that connects it to instruments."""

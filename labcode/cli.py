@@ -1,8 +1,8 @@
 """labcode ``lc`` command-line interface.
 
-``lc`` is the entry point for the labcode dialect of the Object-flow Programming
-Language. It is a thin dispatcher over the ofplang toolchain: each subcommand is
-forwarded to a sibling package's own CLI, in-process::
+``lc`` brings together LabCode, an implementation of the Object-flow Programming
+Language, under one command. It is a thin dispatcher: each subcommand is
+handed, in-process, to the CLI that carries it out::
 
     lc validate ...  ->  ofplang.validate.cli.main
     lc schedule ...  ->  ofplang.schedule.cli.main
@@ -50,8 +50,8 @@ _EXTRAS: dict[str, str] = {
 _USAGE = """\
 usage: lc <command> [options]
 
-The labcode CLI: a dialect wrapper over the Object-flow Programming Language
-toolchain. Subcommands forward to the ofplang toolchain.
+The command line of LabCode, an implementation of the Object-flow Programming Language.
+validate, schedule and export forward to the ofplang packages; run is labcode's own.
 
 commands:
   validate    check a workflow document is well-formed portable v0

@@ -1,11 +1,13 @@
 # labcode dialect specification
 
-labcode is a dialect of the Object-Flow Programming Language (ofplang). A labcode
-workflow **is** a portable v0 ofplang workflow; the dialect lives entirely in the
-**execution environment** (§5), as an `x-labcode` extension that says *how* each device
-operation is physically carried out. `lc run` drives the workflow on the labcode backend
-(`ofplang.run.SubprocessBackend`), sourcing each operation's script from `x-labcode` and
-running it out-of-process on a wall clock.
+LabCode is an implementation of the Object-flow Programming Language (ofplang), not a
+different language: a workflow it runs **is** a portable v0 ofplang workflow. What this
+document calls the **labcode dialect** is what `lc run` adds around that workflow. It is
+written entirely in the **execution environment** (§5), as an `x-labcode` extension that
+says *how* each device operation is physically carried out; the object identities of §4
+are added by `lc run` itself, and nobody writes them. `lc run` drives the workflow on the
+labcode backend (`ofplang.run.SubprocessBackend`), sourcing each operation's script from
+`x-labcode` and running it out-of-process on a wall clock.
 
 This document is the reference for the `x-labcode` extension; `labcode.dialect` is its
 conformance validator, run at the `lc run` front door.
